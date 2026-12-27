@@ -1,0 +1,169 @@
+{
+  "user": "xalor888",
+  "name": "Xalor",
+  "timezone": "Asia/Shanghai",
+  "taglineZh": "在深夜把想法写成软件的学生",
+  "taglineEn": "A student turning ideas into software, one late night at a time.",
+  "motto": {
+    "text": "The future is now.",
+    "zh": "未来已来。"
+  },
+  "site": {
+    "url": "https://blog.xalor.cn",
+    "label": "blog.xalor.cn"
+  },
+  "portrait": {
+    "file": "window.jpg",
+    "w": 1000,
+    "h": 667,
+    "alt": "窗边的深夜：雨点落在玻璃上，城市的暖光在远处，一只小猫睡在窗台",
+    "caption": "深夜两点的窗 · the window at two in the morning"
+  },
+  "now": {
+    "zh": "",
+    "en": "",
+    "autoZh": "最近在改 {repo}。",
+    "autoEn": "Lately: working on {repo}."
+  },
+  "stars": {
+    "caption": "stars on GitHub"
+  },
+  "labels": {
+    "works": {
+      "zh": "一些作品",
+      "en": "some of my work"
+    },
+    "year": {
+      "zh": "这一年",
+      "en": "the past year"
+    },
+    "more": "还有",
+    "merged": "all merged PRs",
+    "photos": {
+      "zh": "夜里的光",
+      "en": "light, after midnight"
+    }
+  },
+  "contact": {
+    "label": "联系",
+    "items": [
+      {
+        "service": "GitHub",
+        "value": "xalor888",
+        "href": "https://github.com/xalor888"
+      },
+      {
+        "service": "Email",
+        "value": "xalor888@gmail.com",
+        "href": "mailto:xalor888@gmail.com"
+      },
+      {
+        "service": "QQ",
+        "value": "244859055",
+        "href": "https://wpa.qq.com/msgrd?v=3&uin=244859055&site=qq&menu=yes"
+      },
+      {
+        "service": "微信",
+        "value": "xalor888"
+      },
+      {
+        "service": "云湖",
+        "value": "9569885"
+      },
+      {
+        "service": "Telegram",
+        "value": "xalor888",
+        "href": "https://t.me/xalor888"
+      }
+    ]
+  },
+  "roles": {
+    "author": {
+      "zh": "作者",
+      "en": "author"
+    },
+    "contributor": {
+      "zh": "贡献 {n} 个 PR",
+      "en": "{n} PRs merged"
+    }
+  },
+  "year": {
+    "zh": "一共 {contributions} 次贡献。",
+    "en": "{contributions} contributions in all."
+  },
+  "milestone": "{name} 开坑",
+  "footer": {
+    "quote": "代码是写给未来的信。",
+    "caption": "OPEN SOURCE © {year}",
+    "seal": "信"
+  },
+  "works": [
+    {
+      "repo": "xalor888/Maodouchat",
+      "zh": "安全、轻量的即时通讯：Android 客户端、Ktor 服务与 Docker 部署。",
+      "en": "A secure, lightweight messenger: Android client, Ktor server, Docker deployment."
+    },
+    {
+      "repo": "xalor888/markai",
+      "zh": "一个简单的书签管家 Agent。",
+      "en": "A simple bookmark-keeper agent."
+    },
+    {
+      "repo": "xalor888/dsh-unlimited-retry",
+      "zh": "给 DeepSeek Harness 的模型请求无限重试，带实时设置面板。",
+      "en": "Unbounded model-request retries for the DeepSeek Harness loop, with a live settings panel."
+    },
+    {
+      "repo": "xalor888/KdKit",
+      "zh": "快对 App 的 LSPosed 增强模块：去广告，清理会员推销。",
+      "en": "An LSPosed module for Kuaidui: no ads, no membership pitches."
+    },
+    {
+      "repo": "xalor888/coolapk2api",
+      "zh": "把酷安内置 AI 变成 OpenAI / Anthropic 兼容接口的本地网关。",
+      "en": "A local gateway that serves Coolapk's built-in AI as OpenAI & Anthropic compatible APIs."
+    }
+  ],
+  "more": [
+    "xalor888/xalorblog",
+    "xalor888/orca",
+    "xalor888/DS-Bot",
+    "xalor888/OpenCode2API",
+    "xalor888/awesome-dsh-plugin"
+  ],
+  "photos": {
+    "url": "https://blog.xalor.cn",
+    "caption": "窗、街、猫，和没写完的代码。",
+    "more": "more on blog.xalor.cn",
+    "rows": {
+      "wide": [[0, 1, 2, 3]],
+      "narrow": [[0, 3], [1, 2]]
+    },
+    "items": [
+      {
+        "file": "city.jpg",
+        "w": 960,
+        "h": 640,
+        "alt": "屋顶望去的夜城：成片的窗灯，薄雾，和一弯月亮"
+      },
+      {
+        "file": "cat.jpg",
+        "w": 450,
+        "h": 600,
+        "alt": "桌边的猫：暖灯从左边照来，眼睛里有光"
+      },
+      {
+        "file": "desk.jpg",
+        "w": 1000,
+        "h": 800,
+        "alt": "两点钟的书桌：亮着的屏幕、睡着的猫、窗外的城市"
+      },
+      {
+        "file": "laptop.jpg",
+        "w": 720,
+        "h": 720,
+        "alt": "暗房间里亮着的屏幕，代码化作模糊的光"
+      }
+    ]
+  }
+}

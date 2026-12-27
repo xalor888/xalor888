@@ -1,0 +1,19 @@
+{
+  "name": "xalor888",
+  "private": true,
+  "description": "GitHub profile README for @xalor888 — README and SVGs rendered from data/config.json",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "glyphs": "node scripts/glyphs.mjs",
+    "fetch": "node scripts/fetch.mjs",
+    "render": "node scripts/render.mjs",
+    "build": "node scripts/glyphs.mjs && node scripts/fetch.mjs && node scripts/render.mjs",
+    "pin": "node scripts/render.mjs --pin"
+  },
+  "devDependencies": {
+    "opentype.js": "^1.3.4"
+  }
+}
