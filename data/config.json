@@ -2,8 +2,8 @@
   "user": "xalor888",
   "name": "Xalor",
   "timezone": "Asia/Shanghai",
-  "taglineZh": "在深夜把想法写成软件的学生",
-  "taglineEn": "A student turning ideas into software, one late night at a time.",
+  "taglineZh": "一个普普通通的学生开发者，\n尝试用AI造点什么",
+  "taglineEn": "An ordinary student developer,\ntrying to make something with AI.",
   "motto": {
     "text": "The future is now.",
     "zh": "未来已来。"
@@ -93,9 +93,9 @@
   },
   "milestone": "{name} 开坑",
   "footer": {
-    "quote": "代码是写给未来的信。",
-    "caption": "OPEN SOURCE © {year}",
-    "seal": "信"
+    "quote": "",
+    "caption": "",
+    "seal": ""
   },
   "works": [
     {

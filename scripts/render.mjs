@@ -70,6 +70,25 @@ const numbers = {
   year: here.year,
 };
 const fill = (sentence) => sentence.replace(/\{(\w+)\}/g, (all, key) => numbers[key] ?? all);
+const flat = (sentence) => String(sentence).replace(/\s*\n\s*/g, ' ').trim();
+
+function textLines(text, { size, font = 'latin', maxW, maxLines = 3 }) {
+  const lines = [];
+  for (const paragraph of String(text).split('\n')) {
+    let current = '';
+    for (const token of paragraph.match(/[\u2e80-\u9fff\uff00-\uffef\u3000-\u303f]|[^\s\u2e80-\u9fff\uff00-\uffef\u3000-\u303f]+|\s+/g) || []) {
+      const next = current + token;
+      if (!current || /^[，。；：、！？）》」]$/.test(token) || typeWidth(next.trimEnd(), { size, font }) <= maxW) {
+        current = next;
+        continue;
+      }
+      lines.push(current.trim());
+      current = token.trimStart();
+    }
+    if (current.trim()) lines.push(current.trim());
+  }
+  return lines.slice(0, maxLines);
+}
 
 const lately = (() => {
   if (cfg.now.zh || cfg.now.en) return { zh: cfg.now.zh, en: cfg.now.en };
@@ -235,7 +254,7 @@ function portrait(t, mode) {
   const picW = frameW - mat * 2;
   const picH = (picW * p.h) / p.w;
   const frameH = picH + mat * 2;
-  const frameY = narrow ? 160 : 16;
+  const frameY = narrow ? 190 : 16;
   const picX = frameX + mat;
   const picY = frameY + mat;
 
@@ -243,12 +262,13 @@ function portrait(t, mode) {
   const name = narrow ? { x: 57, y: 49, size: 46 } : { x: 102, y: 81, size: 74 };
   const textX = narrow ? 10 : 36;
   const textW = narrow ? 390 : 322;
-  const zh = narrow ? { y: 76, size: 17.2, spacing: 0.8 } : { y: 116, size: 21, spacing: 1.8 };
+  const zh = narrow ? { y: 76, size: 17.2, spacing: 0.8, gap: 21 } : { y: 115, size: 21, spacing: 1.2, gap: 25 };
   const enSize = narrow ? 13.5 : 15;
-  const enLines = wrap(cfg.taglineEn, enSize, textW, 2);
-  const enY = narrow ? 99 : 143;
+  const zhLines = textLines(cfg.taglineZh, { size: zh.size, font: 'kai', maxW: textW, maxLines: 2 });
+  const enLines = textLines(cfg.taglineEn, { size: enSize, font: 'italic', maxW: textW, maxLines: 2 });
+  const enY = narrow ? 99 + (zhLines.length - 1) * zh.gap + 13 : 164;
   const enGap = narrow ? 18 : 20;
-  const siteY = narrow ? 141 : 190;
+  const siteY = enY + Math.max(1, enLines.length - 1) * enGap + (narrow ? 22 : 23);
   const nameW = typeWidth(cfg.name, { size: name.size, font: 'italic' });
   const site = cfg.site?.label;
 
@@ -264,7 +284,7 @@ function portrait(t, mode) {
     `<circle class="orbit" cx="${face.x}" cy="${face.y}" r="${face.r + 7}" fill="none" stroke="${t.accent}" stroke-width="1.3" ` +
     'stroke-linecap="round" stroke-dasharray="1 7" opacity="0.55"/>';
 
-  const handleY = narrow ? 0 : 230;
+  const handleY = narrow ? 0 : 264;
   const handle = narrow ? '' :
     `<circle cx="3" cy="${handleY - 5}" r="3" fill="${t.accent}"/>` +
     sys(14, handleY, `@${cfg.user} · since ${stats.joined?.slice(0, 4) || 'GitHub'}`, { size: 13.5, fill: t.muted, italic: true }) +
@@ -286,7 +306,8 @@ function portrait(t, mode) {
       `<g class="dot">${set(name.x + nameW + 1, name.y, '.', { size: name.size, fill: t.accent })}</g>`),
     `<path class="dr" pathLength="1" d="M${name.x} ${name.y + (narrow ? 11 : 17)}c${r1(nameW * 0.18)} -6 ${r1(nameW * 0.36)} 5 ${r1(nameW * 0.58)} -2s${r1(nameW * 0.27)} -5 ${r1(nameW * 0.43)} 1" ` +
       `fill="none" stroke="${t.accent}" stroke-width="1.7" stroke-linecap="round" stroke-dasharray="1 1.2" opacity="0.7"/>`,
-    enter(0.3, set(textX, zh.y, cfg.taglineZh, { size: zh.size, font: 'kai', fill: t.text, spacing: zh.spacing })),
+    ...zhLines.map((line, i) =>
+      enter(r1(0.3 + i * 0.08), set(textX, zh.y + i * zh.gap, line, { size: zh.size, font: 'kai', fill: t.text, spacing: zh.spacing }))),
     ...enLines.map((line, i) =>
       enter(r1(0.45 + i * 0.08), sys(textX, enY + i * enGap, esc(line), { size: enSize, fill: t.muted, italic: true }))),
     site ? enter(0.65,
@@ -307,8 +328,8 @@ function portrait(t, mode) {
       : '',
   ];
 
-  const height = narrow ? frameY + frameH + 38 : Math.max(frameY + frameH + 43, 402);
-  return svg(t, W, height, `${cfg.name} — ${cfg.taglineZh} ${cfg.taglineEn}${site ? ` ${site}` : ''}`, body.join(''));
+  const height = narrow ? frameY + frameH + 38 : Math.max(frameY + frameH + 43, 412);
+  return svg(t, W, height, `${cfg.name} — ${flat(cfg.taglineZh)} ${flat(cfg.taglineEn)}${site ? ` ${site}` : ''}`, body.join(''));
 }
 
 // ---------- hero: motto, stars, latest work, and one rainy street of tiny lights ----------
@@ -862,10 +883,11 @@ function footer(t, mode) {
     { x: (W - catW) / 2, y: top, s: catScale, id: 'kat' },
   );
   const sillY = top + catH + 7;
+  const quote = cfg.footer.quote || '';
   const quoteY = narrow ? 83 : 112;
   const quoteSize = narrow ? 16.5 : 18;
-  const quoteW = typeWidth(cfg.footer.quote, { size: quoteSize, font: 'kai', spacing: 2 });
-  const signTop = quoteY + (narrow ? 15 : 19);
+  const quoteW = quote ? typeWidth(quote, { size: quoteSize, font: 'kai', spacing: 2 }) : 0;
+  const signTop = quote ? quoteY + (narrow ? 15 : 19) : (narrow ? 66 : 88);
   const targetSignW = narrow ? 176 : 224;
   const probe = typeWidth(cfg.name, { size: 100, font: 'script' }) || 230;
   const signSize = (targetSignW / probe) * 100;
@@ -877,8 +899,9 @@ function footer(t, mode) {
   const sealY = signBaseY - signSize * 0.47;
   const red = '#b9503f';
   const sealGlyphSize = sealSize * 0.68;
+  const caption = cfg.footer.caption || '';
   const captionY = signBaseY + (narrow ? 15 : 18);
-  const bandY = Math.round(captionY + (narrow ? 15 : 19));
+  const bandY = Math.round(signBaseY + (caption ? (narrow ? 30 : 37) : (narrow ? 18 : 22)));
   const bandH = narrow ? 92 : 114;
   const height = bandY + bandH;
 
@@ -904,10 +927,10 @@ function footer(t, mode) {
       `<rect x="${r1(W / 2 - 31)}" y="${sillY + 6}" width="62" height="1.2" rx="0.6" fill="${t.accent}" opacity="0.28"/>` +
       `<rect x="${r1(W / 2 - 17)}" y="${sillY + 11}" width="34" height="1" rx="0.5" fill="${t.accent}" opacity="0.17"/>` +
       '</g>',
-    enter(0.15,
+    quote ? enter(0.15,
       `<circle cx="${r1(W / 2 - quoteW / 2 - 15)}" cy="${quoteY - 6}" r="3" fill="${t.accent}" opacity="0.5"/>` +
       `<circle cx="${r1(W / 2 + quoteW / 2 + 12)}" cy="${quoteY - 9}" r="2.3" fill="${t.accent}" opacity="0.5"/>` +
-      set(W / 2, quoteY, cfg.footer.quote, { size: quoteSize, font: 'kai', fill: t.sub, anchor: 'middle', spacing: 2 })),
+      set(W / 2, quoteY, quote, { size: quoteSize, font: 'kai', fill: t.sub, anchor: 'middle', spacing: 2 })) : '',
     signPath
       ? enter(0.45, `<path fill="${t.text}" d="${signPath.d}"/>`)
       : enter(0.45, set(W / 2, signBaseY, cfg.name, { size: signSize, font: 'script', fill: t.text, anchor: 'middle' })),
@@ -920,8 +943,8 @@ function footer(t, mode) {
           size: sealGlyphSize, font: 'kai', fill: red, anchor: 'middle',
         }) + '</g></g>'
       : '',
-    cfg.footer.caption
-      ? enter(0.7, set(W / 2 - signWidth * 0.34, captionY, fill(cfg.footer.caption), {
+    caption
+      ? enter(0.7, set(W / 2 - signWidth * 0.34, captionY, fill(caption), {
           size: narrow ? 8.5 : 9, fill: t.muted, spacing: narrow ? 1 : 1.25,
         }))
       : '',
@@ -936,7 +959,7 @@ function footer(t, mode) {
       dayNight(mode, daySky + footerSkyline(t, W, bandH), nightSky + footerSkyline(t, W, bandH)) +
       '</svg></g>'),
   ];
-  return svg(t, W, height, `${cfg.footer.quote} — ${cfg.name}`, body.join(''));
+  return svg(t, W, height, `${quote ? `${quote} — ` : ''}${cfg.name}`, body.join(''));
 }
 
 // ---------- small linked chips for repositories and contact details ----------
@@ -1044,7 +1067,7 @@ const readme = `<!-- Generated by scripts/render.mjs from data/config.json. Edit
 <!-- images: ${pinnedFor} -->
 
 <p>
-  ${portraitData ? `${home(pic('portrait', `${cfg.name} — ${portraitData.alt || cfg.taglineEn}`))}\n  ` : ''}${home(pic('hero', `${cfg.name} — ${cfg.taglineZh} ${cfg.taglineEn} ${cfg.motto.text}${cfg.site ? ` ${cfg.site.label}` : ''}`))}
+  ${portraitData ? `${home(pic('portrait', `${cfg.name} — ${portraitData.alt || flat(cfg.taglineEn)}`))}\n  ` : ''}${home(pic('hero', `${cfg.name} — ${flat(cfg.taglineZh)} ${flat(cfg.taglineEn)} ${cfg.motto.text}${cfg.site ? ` ${cfg.site.label}` : ''}`))}
 </p>
 
 <p>
@@ -1057,7 +1080,7 @@ ${also ? `\n<p>\n  ${also}\n</p>\n` : ''}${contact ? `\n<p>\n  ${contact}\n</p>\
   ${pic('year', fill(cfg.year.en))}
 </p>
 ${photoData.length ? `\n<p>\n  ${pic('label-photos', `${cfg.labels.photos.zh} · ${cfg.labels.photos.en}`)}\n  ${link(cfg.photos.url || cfg.site?.url, pic('photos', photoData.map((photo) => photo.alt).filter(Boolean).join(' · ') || cfg.photos.caption))}\n</p>\n` : ''}<p>
-  ${home(pic('footer', `${cfg.footer.quote} — ${cfg.name}`))}
+  ${home(pic('footer', `${cfg.footer.quote ? `${cfg.footer.quote} — ` : ''}${cfg.name}`))}
 </p>
 `;
 await writeFile(readmePath, readme);
